@@ -1,4 +1,4 @@
-// von Benni
+// von Benjamin
 package verkocht;
 
 // Herd und Ofen benutzen denselben Ablauf beim Kochen.
