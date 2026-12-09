@@ -1,4 +1,4 @@
-// von Benni
+// von Benjamin
 package verkocht;
 
 // Stühle, Tische und Küchengeräte haben alle eine Position im Raum.
