@@ -45,7 +45,7 @@ public class Panel extends JPanel {
             System.err.println("Hintergrundbild nicht gefunden: " + BACKGROUND_PATH);
         }
 
-        // Topf laden (Luca)
+        // Topf laden 
         URL potUrl = getClass().getResource(POT_PATH);
         ImageIcon potIcon = potUrl != null
             ? new ImageIcon(potUrl)
@@ -56,7 +56,7 @@ public class Panel extends JPanel {
         } else {
             System.err.println("Topfbild nicht gefunden: " + POT_PATH);
         }
-        // Ofen laden
+        // Ofen laden (Luca)
         URL ovenUrl = getClass().getResource(OVEN_PATH);
         ImageIcon ovenIcon = ovenUrl != null
             ? new ImageIcon(ovenUrl)
