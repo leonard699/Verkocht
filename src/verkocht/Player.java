@@ -35,15 +35,15 @@ public class Player {
         xp = 0;
 
         // Bild des Kochs mit transparentem Hintergrund laden
-        URL url = getClass().getResource("/Images/Koch (2).png");
+        URL url = getClass().getResource("/Images/Koch.png");
         ImageIcon icon = url != null
             ? new ImageIcon(url)
-            : new ImageIcon("src/Images/Koch (2).png");
+            : new ImageIcon("src/Images/Koch.png");
 
         if (icon.getIconWidth() > 0) {
             playerImage = icon.getImage();
         } else {
-            System.err.println("Spielerbild nicht gefunden: /Images/Koch (2).png");
+            System.err.println("Spielerbild nicht gefunden: /Images/Koch.png");
         }
     }
 

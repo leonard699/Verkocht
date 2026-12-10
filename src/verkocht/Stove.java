@@ -1,4 +1,4 @@
-// von Benjamin
+// von Benni
 package verkocht;
 
 public class Stove extends CookingStation {
