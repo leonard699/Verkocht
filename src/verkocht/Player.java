@@ -95,11 +95,22 @@ public class Player {
         x = newX;
         y = newY;
 
-        // Erreicht der Spieler einen Tisch, wird dort eine Bestellung aufgenommen.
+        // Erreicht der Spieler einen Tisch, wird dort eine Bestellung aufgenommen
+        // oder das bestellte Essen serviert.
         for (Table table : Verkocht.tables) {
-            if (touches(table) && table.order()) {
+            if (!touches(table)) {
+                continue;
+            }
+
+            if (table.order()) {
                 orderText = "Vielen Dank für Ihre Bestellung!";
                 orderTextUntil = System.currentTimeMillis() + ORDER_TEXT_DURATION_MS;
+            } else {
+                Meal served = table.serve();
+                if (served != null) {
+                    orderText = "Bitte schön, hier ist das Essen: " + served.getName();
+                    orderTextUntil = System.currentTimeMillis() + ORDER_TEXT_DURATION_MS;
+                }
             }
         }
 

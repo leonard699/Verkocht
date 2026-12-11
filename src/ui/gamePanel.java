@@ -27,11 +27,13 @@ public class Panel extends JPanel {
     private static final String POT_PATH = "/Images/Topf.png";
     private static final String OVEN_PATH = "/Images/Ofen.png";
     private static final String TABLE_WAITING_PATH = "/Images/tischwartet.png";
+    private static final String TABLE_EATING_PATH = "/Images/tischmitessen.png";
 
     private Image background;
     private Image pot;
     private Image oven;
     private Image tableWaiting;
+    private Image tableEating;
 
     public Panel() {
         setLayout(null);
@@ -85,6 +87,18 @@ public class Panel extends JPanel {
             System.err.println("Tischbild nicht gefunden: " + TABLE_WAITING_PATH);
         }
 
+        // Tisch mit Essen laden
+        URL tableEatingUrl = getClass().getResource(TABLE_EATING_PATH);
+        ImageIcon tableEatingIcon = tableEatingUrl != null
+            ? new ImageIcon(tableEatingUrl)
+            : new ImageIcon("src" + TABLE_EATING_PATH);
+
+        if (tableEatingIcon.getIconWidth() > 0) {
+            tableEating = tableEatingIcon.getImage();
+        } else {
+            System.err.println("Tischbild nicht gefunden: " + TABLE_EATING_PATH);
+        }
+
         // Tastatursteuerung mit Key Bindings: funktioniert ohne besonderen Fokus
         InputMap inputMap = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
         ActionMap actionMap = getActionMap();
@@ -118,8 +132,9 @@ public class Panel extends JPanel {
             g.drawImage(background, 0, 0, getWidth(), getHeight(), this);
         }
 
-        // Die drei Tische aus dem Spiel an ihren Positionen zeichnen
-        if (tableWaiting != null) {
+        // Die drei Tische aus dem Spiel an ihren Positionen zeichnen.
+        // Rot = wartender Tisch, Gruen = Tisch mit Essen.
+        if (tableWaiting != null || tableEating != null) {
             Graphics2D g2d = (Graphics2D) g;
             Object interpolation = g2d.getRenderingHint(RenderingHints.KEY_INTERPOLATION);
             g2d.setRenderingHint(
@@ -128,8 +143,16 @@ public class Panel extends JPanel {
             );
 
             for (Table table : Verkocht.tables) {
+                Image tableImage = table.isRed() ? tableWaiting : tableEating;
+                if (tableImage == null) {
+                    tableImage = tableWaiting != null ? tableWaiting : tableEating;
+                }
+                if (tableImage == null) {
+                    continue;
+                }
+
                 g2d.drawImage(
-                    tableWaiting,
+                    tableImage,
                     table.getXCord(),
                     table.getYCord(),
                     Verkocht.TABLE_WIDTH,
