@@ -15,6 +15,11 @@ public class Verkocht {
 	public static final int POT_Y = 130;
 	public static final int POT_SIZE = 100;
 
+	// Position und Groesse des Ofens auf dem Spielfeld
+	public static final int OVEN_X = 500;
+	public static final int OVEN_Y = 130;
+	public static final int OVEN_SIZE = 150;
+
 	public static Player player1 = new Player();
     static Scanner scanner = new Scanner(System.in);
     Random random = new Random();
