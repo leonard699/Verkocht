@@ -113,6 +113,16 @@ public class Panel extends JPanel {
                 this
             );
         }
+        if (oven != null) {
+            g.drawImage(
+                oven,
+                Verkocht.OVEN_X,
+                Verkocht.OVEN_Y,
+                Verkocht.OVEN_SIZE,
+                Verkocht.OVEN_SIZE,
+                this
+            );
+        }
 
         Verkocht.player1.draw((Graphics2D) g, this);
 
