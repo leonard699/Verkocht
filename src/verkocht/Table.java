@@ -1,6 +1,8 @@
 // von Benni
 package verkocht;
 
+import java.util.Random;
+
 public class Table extends Structure {
     // Grundstatus eines Tisches: gruen = alles in Ordnung, rot = Aktion noetig.
     public enum Status {
@@ -28,6 +30,8 @@ public class Table extends Structure {
     private Meal meal;
     private Status status = Status.GRUEN;
     private Detail detail;
+    private boolean orderCreated = false;
+    private static final Random RANDOM = new Random();
 
     public Table(int x, int y) {
         super(x, y);
@@ -65,6 +69,28 @@ public class Table extends Structure {
 
     public boolean isRed() {
         return status == Status.ROT;
+    }
+
+    // Erstellt eine Bestellung für diesen Tisch, wenn er auf "Bestellung" steht.
+    // Jeder Tisch bestellt nur einmal.
+    public boolean order() {
+        if (orderCreated || status != Status.ROT || detail != Detail.BESTELLUNG) {
+            return false;
+        }
+        if (Verkocht.meals.isEmpty()) {
+            return false;
+        }
+
+        Meal dish = Verkocht.meals.get(RANDOM.nextInt(Verkocht.meals.size()));
+
+        Verkocht.orders.add(new Order(Verkocht.orders.size() + 1, dish, this));
+        orderCreated = true;
+        // Nach der Bestellung wartet der Tisch auf das Essen.
+        setDetail(Detail.ESSEN);
+
+        System.out.println("Neue Bestellung an Tisch " + getXCord() + "," + getYCord()
+            + ": " + dish.getName());
+        return true;
     }
 
     public boolean placeMeal(Meal dish) {

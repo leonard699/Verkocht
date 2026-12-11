@@ -167,6 +167,17 @@ public class Panel extends JPanel {
 
         Verkocht.player1.draw((Graphics2D) g, this);
 
+        // Anzahl der Bestellungen immer ueber dem Spieler anzeigen
+        String orderCountText = "Bestellungen: " + Verkocht.orders.size();
+        Graphics2D countGraphics = (Graphics2D) g.create();
+        countGraphics.setFont(getFont().deriveFont(Font.BOLD, 18f));
+        int countY = Math.max(20, Verkocht.player1.getY() - 10);
+        countGraphics.setColor(Color.BLACK);
+        countGraphics.drawString(orderCountText, Verkocht.player1.getX() + 1, countY + 1);
+        countGraphics.setColor(Color.WHITE);
+        countGraphics.drawString(orderCountText, Verkocht.player1.getX(), countY);
+        countGraphics.dispose();
+
         // Roter Hinweis neben dem Spieler, z. B. "Pizza +1"
         String pickupText = Verkocht.player1.getPickupText();
         if (pickupText != null) {
@@ -177,6 +188,20 @@ public class Panel extends JPanel {
                 pickupText,
                 Verkocht.player1.getX() + Verkocht.player1.getWidth() + 10,
                 Verkocht.player1.getY() + Verkocht.player1.getHeight() / 2 + 7
+            );
+            g2d.dispose();
+        }
+
+        // Dankestext nach einer erfolgreichen Bestellung
+        String orderText = Verkocht.player1.getOrderText();
+        if (orderText != null) {
+            Graphics2D g2d = (Graphics2D) g.create();
+            g2d.setColor(new Color(0, 120, 0));
+            g2d.setFont(getFont().deriveFont(Font.BOLD, 20f));
+            g2d.drawString(
+                orderText,
+                Verkocht.player1.getX(),
+                Verkocht.player1.getY() + Verkocht.player1.getHeight() + 25
             );
             g2d.dispose();
         }

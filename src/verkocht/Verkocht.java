@@ -52,13 +52,6 @@ public class Verkocht {
 		meals.add(new Meal("Burger",13,10,new ArrayList<>(List.of(bingredients))));
 		Ingredient[] ningredients = {teig,tomate,kaese,fleisch};
 		meals.add(new Meal("Nudeln",8,10,new ArrayList<>(List.of(ningredients))));
-		//Kunden
-		Customer Kunde1 = new Customer(13, 0, 0);
-		Kunde1.order();
-		customers.add(Kunde1);
-		Customer Kunde2 = new Customer(13,0, 1);
-		Kunde2.order();
-		customers.add(Kunde2);
 
 		Lib.init();
 

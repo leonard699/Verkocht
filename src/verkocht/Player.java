@@ -26,6 +26,9 @@ public class Player {
     private String pickupText = "";
     private long pickupTextUntil = 0;
     private static final long PICKUP_TEXT_DURATION_MS = 5000;
+    private String orderText = "";
+    private long orderTextUntil = 0;
+    private static final long ORDER_TEXT_DURATION_MS = 5000;
 
     // Constructor
     public Player() {
@@ -91,7 +94,24 @@ public class Player {
 
         x = newX;
         y = newY;
+
+        // Erreicht der Spieler einen Tisch, wird dort eine Bestellung aufgenommen.
+        for (Table table : Verkocht.tables) {
+            if (touches(table) && table.order()) {
+                orderText = "Vielen Dank für Ihre Bestellung!";
+                orderTextUntil = System.currentTimeMillis() + ORDER_TEXT_DURATION_MS;
+            }
+        }
+
         System.out.println("MOVED: x:" + x + ", y: " + y);
+    }
+
+    // Beruehrt der Spieler den Tisch?
+    private boolean touches(Table table) {
+        return x < table.getXCord() + Verkocht.TABLE_WIDTH
+            && x + width > table.getXCord()
+            && y < table.getYCord() + Verkocht.TABLE_HEIGHT
+            && y + height > table.getYCord();
     }
 
     // Erhoeht die Availability des ersten Gerichts und zeigt "+1" am Spieler an
@@ -109,6 +129,11 @@ public class Player {
     // Text wird nur angezeigt, solange die Anzeigezeit nicht abgelaufen ist
     public String getPickupText() {
         return System.currentTimeMillis() < pickupTextUntil ? pickupText : null;
+    }
+
+    // Dankestext nach einer Bestellung, ebenfalls nur kurz sichtbar
+    public String getOrderText() {
+        return System.currentTimeMillis() < orderTextUntil ? orderText : null;
     }
 
     public int getWidth() {

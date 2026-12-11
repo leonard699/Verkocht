@@ -46,15 +46,6 @@ public class Customer {
 		return this.gender;
 	}
 
-	public void order() {
-		Random random = new Random();
-		Meal meal = Verkocht.meals.get(
-		        random.nextInt(Verkocht.meals.size())
-		        );
-		Order order1 = new Order(234,meal, this);
-		Verkocht.orders.add(order1);
-	}
-
 	public void lowerSatisfaction(int low) {
 		if (satisfaction - low < 0) {
 			getOut();

@@ -3,12 +3,12 @@ package verkocht;
 public class Order {
 	int ID;
 	Meal meal;
-	Customer kunde;
+	Table tisch;
 	
-	public Order(int ID, Meal meal, Customer kunde) {
+	public Order(int ID, Meal meal, Table tisch) {
 		this.ID = ID;
 		this.meal = meal;
-		this.kunde = kunde;
+		this.tisch = tisch;
 		
 	}
 
