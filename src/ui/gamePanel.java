@@ -14,20 +14,24 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.RenderingHints;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.net.URL;
 
+import verkocht.Table;
 import verkocht.Verkocht;
 
 public class Panel extends JPanel {
     private static final String BACKGROUND_PATH = "/Images/Hintergrund erste Version.png";
     private static final String POT_PATH = "/Images/Topf.png";
     private static final String OVEN_PATH = "/Images/Ofen.png";
+    private static final String TABLE_WAITING_PATH = "/Images/tischwartet.png";
 
     private Image background;
     private Image pot;
     private Image oven;
+    private Image tableWaiting;
 
     public Panel() {
         setLayout(null);
@@ -69,6 +73,18 @@ public class Panel extends JPanel {
             System.err.println("Ofenbild nicht gefunden: " + OVEN_PATH);
         }
 
+        // Wartenden Tisch laden
+        URL tableUrl = getClass().getResource(TABLE_WAITING_PATH);
+        ImageIcon tableIcon = tableUrl != null
+            ? new ImageIcon(tableUrl)
+            : new ImageIcon("src" + TABLE_WAITING_PATH);
+
+        if (tableIcon.getIconWidth() > 0) {
+            tableWaiting = tableIcon.getImage();
+        } else {
+            System.err.println("Tischbild nicht gefunden: " + TABLE_WAITING_PATH);
+        }
+
         // Tastatursteuerung mit Key Bindings: funktioniert ohne besonderen Fokus
         InputMap inputMap = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
         ActionMap actionMap = getActionMap();
@@ -100,6 +116,31 @@ public class Panel extends JPanel {
 
         if (background != null) {
             g.drawImage(background, 0, 0, getWidth(), getHeight(), this);
+        }
+
+        // Die drei Tische aus dem Spiel an ihren Positionen zeichnen
+        if (tableWaiting != null) {
+            Graphics2D g2d = (Graphics2D) g;
+            Object interpolation = g2d.getRenderingHint(RenderingHints.KEY_INTERPOLATION);
+            g2d.setRenderingHint(
+                RenderingHints.KEY_INTERPOLATION,
+                RenderingHints.VALUE_INTERPOLATION_BILINEAR
+            );
+
+            for (Table table : Verkocht.tables) {
+                g2d.drawImage(
+                    tableWaiting,
+                    table.getXCord(),
+                    table.getYCord(),
+                    Verkocht.TABLE_WIDTH,
+                    Verkocht.TABLE_HEIGHT,
+                    this
+                );
+            }
+
+            if (interpolation != null) {
+                g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, interpolation);
+            }
         }
 
         // Topf und Spieler ueber dem Hintergrund zeichnen

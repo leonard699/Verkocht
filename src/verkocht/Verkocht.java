@@ -19,6 +19,14 @@ public class Verkocht {
 	public static final int OVEN_X = 500;
 	public static final int OVEN_Y = 130;
 	public static final int OVEN_SIZE = 150;
+	// Groesse der Tische und ihre Startpositionen auf der rechten Seite
+	public static final int TABLE_WIDTH = 180;
+	public static final int TABLE_HEIGHT = 135;
+	public static final int[][] TABLE_START_POSITIONS = {
+		{ 780, 60 },
+		{ 1060, 230 },
+		{ 820, 440 }
+	};
 
 	public static Player player1 = new Player();
     static Scanner scanner = new Scanner(System.in);
@@ -26,6 +34,7 @@ public class Verkocht {
 	public static ArrayList<Order> orders = new ArrayList<>();
 	public static ArrayList<Customer> customers = new ArrayList<>();
 	public static ArrayList<Meal> meals = new ArrayList<>();
+	public static ArrayList<Table> tables = new ArrayList<>();
 
     public static void main(String[] args) {
         //Testdaten
@@ -53,6 +62,9 @@ public class Verkocht {
 
 		Lib.init();
 
+		// Drei Tische als echte Spielobjekte anlegen.
+		createTables();
+
 		for (Customer k : customers) {
 			k.lowerSatisfaction(1);
 		}
@@ -75,6 +87,17 @@ public class Verkocht {
             System.out.println("i = " + i);
         }
     }
+
+	public static void createTables() {
+		tables.clear();
+		for (int[] position : TABLE_START_POSITIONS) {
+			Table table = new Table(position[0], position[1]);
+			// Zu Beginn wartet jeder Tisch auf eine Bestellung.
+			table.setStatus(Table.Status.ROT);
+			table.setDetail(Table.Detail.BESTELLUNG);
+			tables.add(table);
+		}
+	}
 
 	public void sleep(int ms) {
 		try {
