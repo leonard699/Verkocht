@@ -23,9 +23,11 @@ import verkocht.Verkocht;
 public class Panel extends JPanel {
     private static final String BACKGROUND_PATH = "/Images/Hintergrund erste Version.png";
     private static final String POT_PATH = "/Images/Topf.png";
+    private static final String OVEN_PATH = "/Images/Ofen.png";
 
     private Image background;
     private Image pot;
+    private Image oven;
 
     public Panel() {
         setLayout(null);
@@ -53,6 +55,18 @@ public class Panel extends JPanel {
             pot = potIcon.getImage();
         } else {
             System.err.println("Topfbild nicht gefunden: " + POT_PATH);
+        }
+        
+        // Ofen laden (Luca)
+        URL ovenUrl = getClass().getResource(OVEN_PATH);
+        ImageIcon ovenIcon = ovenUrl != null
+                ? new ImageIcon(ovenUrl)
+                : new ImageIcon("src" + OVEN_PATH);
+
+        if (ovenIcon.getIconWidth() > 0) {
+            oven = ovenIcon.getImage();
+        } else {
+            System.err.println("Ofenbild nicht gefunden: " + OVEN_PATH);
         }
 
         // Tastatursteuerung mit Key Bindings: funktioniert ohne besonderen Fokus
