@@ -3,18 +3,27 @@ package ui;
 import javax.swing.JFrame;
 
 public class Window extends JFrame {
-    Panel UI;
 
     public Window() {
         super("Verkocht");
-        UI = new Panel();
-        add(UI);
-        setLocationRelativeTo(null);
+
         setSize(1280, 720);
-        setAlwaysOnTop(true);
-        setFocusable(true);
+        setLocationRelativeTo(null);
         setResizable(false);
-        setDefaultCloseOperation(3);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        showMainMenu();
         setVisible(true);
+    }
+
+    public void showMainMenu() {
+        setContentPane(new mainPanel(this));
+        revalidate();
+        repaint();
+    }
+
+    public void startGame() {
+        setContentPane(new gamePanel());
+        revalidate();
+        repaint();
     }
 }

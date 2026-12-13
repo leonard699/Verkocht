@@ -22,7 +22,7 @@ import java.net.URL;
 import verkocht.Table;
 import verkocht.Verkocht;
 
-public class Panel extends JPanel {
+public class gamePanel extends JPanel {
     private static final String BACKGROUND_PATH = "/Images/Hintergrund erste Version.png";
     private static final String POT_PATH = "/Images/Topf.png";
     private static final String OVEN_PATH = "/Images/Ofen.png";
@@ -35,7 +35,7 @@ public class Panel extends JPanel {
     private Image tableWaiting;
     private Image tableEating;
 
-    public Panel() {
+    public gamePanel() {
         setLayout(null);
         setBackground(Color.blue); // Fallback, falls das Bild nicht geladen wird
 
@@ -190,17 +190,6 @@ public class Panel extends JPanel {
 
         Verkocht.player1.draw((Graphics2D) g, this);
 
-        // Anzahl der Bestellungen immer ueber dem Spieler anzeigen
-        String orderCountText = "Bestellungen: " + Verkocht.orders.size();
-        Graphics2D countGraphics = (Graphics2D) g.create();
-        countGraphics.setFont(getFont().deriveFont(Font.BOLD, 18f));
-        int countY = Math.max(20, Verkocht.player1.getY() - 10);
-        countGraphics.setColor(Color.BLACK);
-        countGraphics.drawString(orderCountText, Verkocht.player1.getX() + 1, countY + 1);
-        countGraphics.setColor(Color.WHITE);
-        countGraphics.drawString(orderCountText, Verkocht.player1.getX(), countY);
-        countGraphics.dispose();
-
         // Roter Hinweis neben dem Spieler, z. B. "Pizza +1"
         String pickupText = Verkocht.player1.getPickupText();
         if (pickupText != null) {
@@ -228,5 +217,36 @@ public class Panel extends JPanel {
             );
             g2d.dispose();
         }
+        drawHUD(g);
+        
+    }
+    private void drawHUD(Graphics g){  
+        Graphics2D g2d = (Graphics2D) g.create();
+        g2d.setColor(new Color(0, 0, 0, 170));
+        g2d.fillRoundRect(15, 15, 260, 40, 15, 15);
+
+        g2d.setColor(new Color(0, 0, 0, 170));
+        g2d.fillRoundRect(1050, 15, 200, 40, 15, 15);
+
+        g2d.setFont(new Font("Arial", Font.BOLD, 20));
+        g2d.setColor(Color.WHITE);
+        String moneyText = "Geld: " + Verkocht.player1.getMoney() + "$";
+        g2d.drawString(moneyText, 1060, 45);
+
+        //crasht das game wenn es nicht auskommentiert ist
+        if (Verkocht.orders.size() > 0) {
+            String nextOrderText = "Nächste Bestellung: " + Verkocht.orders.get(0).getMeal().getName();
+            g2d.drawString(nextOrderText, 20, 40);
+            g2d.setFont(new Font("Arial", Font.BOLD, 12));
+            g2d.setColor(Color.YELLOW);
+
+            String ordersText = "Bestellungen: " + Verkocht.orders.size();
+            g2d.drawString(ordersText, 20, 50);
+        }else{
+            g2d.drawString("Keine Bestellungen", 20, 40);
+            
+        g2d.dispose();
+    }
+
     }
 }
