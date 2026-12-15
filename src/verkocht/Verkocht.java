@@ -23,7 +23,7 @@ public class Verkocht {
 	public static final int TABLE_WIDTH = 180;
 	public static final int TABLE_HEIGHT = 135;
 	public static final int[][] TABLE_START_POSITIONS = {
-		{ 780, 60 },
+		{ 780, 200 },
 		{ 1060, 230 },
 		{ 820, 440 }
 	};
@@ -42,15 +42,15 @@ public class Verkocht {
 		//Zutaten
 		Ingredient teig = new Ingredient("Teig",1,2,3);
 		Ingredient tomate = new Ingredient("Tomate",1,2,3);
-		Ingredient salat = new Ingredient("Salat",1,2,3);
+		//Ingredient salat = new Ingredient("Salat",1,2,3);
 		Ingredient fleisch = new Ingredient("Fleisch",1,2,3);
-		Ingredient broetchen = new Ingredient("Brötchen",1,2,3);
+		//Ingredient broetchen = new Ingredient("Brötchen",1,2,3);
 		Ingredient kaese = new Ingredient("Käse",1,2,3);
 		//Gerichte
 		Ingredient[] pingredients = {teig,tomate,kaese};
         meals.add(new Meal("Pizza",10,10,new ArrayList<>(List.of(pingredients))));
-		Ingredient[] bingredients = {kaese,fleisch,broetchen,tomate,salat};
-		meals.add(new Meal("Burger",13,10,new ArrayList<>(List.of(bingredients))));
+		//Ingredient[] bingredients = {kaese,fleisch,broetchen,tomate,salat};
+		//meals.add(new Meal("Burger",13,10,new ArrayList<>(List.of(bingredients))));
 		Ingredient[] ningredients = {teig,tomate,kaese,fleisch};
 		meals.add(new Meal("Nudeln",8,10,new ArrayList<>(List.of(ningredients))));
 
