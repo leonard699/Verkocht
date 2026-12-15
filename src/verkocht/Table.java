@@ -84,9 +84,9 @@ public class Table extends Structure {
             return false;
         }
 
-        //Meal dish = Verkocht.meals.get(RANDOM.nextInt(Verkocht.meals.size()));
+        Meal dish = Verkocht.meals.get(RANDOM.nextInt(Verkocht.meals.size()));
         // erstmal nur Pizza, weil der Player die anderen Gerichte noch nicht kocht.
-        Meal dish = Verkocht.meals.get(0);
+        //Meal dish = Verkocht.meals.get(0);
         
         Verkocht.orders.add(new Order(Verkocht.orders.size() + 1, dish, this));
         orderCreated = true;
