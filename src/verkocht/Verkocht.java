@@ -35,6 +35,7 @@ public class Verkocht {
 	public static ArrayList<Customer> customers = new ArrayList<>();
 	public static ArrayList<Meal> meals = new ArrayList<>();
 	public static ArrayList<Table> tables = new ArrayList<>();
+	public static Tile[][] Map = new Tile[16][16];
 
     public static void main(String[] args) {
         //Testdaten

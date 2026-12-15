@@ -65,15 +65,27 @@ public class Player {
         switch (dir) {
             case 'w':
                 newY -= speed;
+                if (newY - height < 0){ 
+                    return;
+                }
                 break;
             case 's':
                 newY += speed;
+                if (newY + height + 100 > 720){
+                    return;
+                }
                 break;
             case 'a':
                 newX -= speed;
+                if (newX - width < 0){
+                    return;
+                }
                 break;
             case 'd':
                 newX += speed;
+                if (newX + width > 1280){
+                    return;
+                }
                 break;
         }
 
@@ -81,7 +93,8 @@ public class Player {
         if (newX < Verkocht.POT_X + Verkocht.POT_SIZE
                 && newX + width > Verkocht.POT_X
                 && newY < Verkocht.POT_Y + Verkocht.POT_SIZE
-                && newY + height > Verkocht.POT_Y) {
+                && newY + height > Verkocht.POT_Y
+                && !Verkocht.orders.isEmpty()) {
             blocked = true;
             blockedUntil = System.currentTimeMillis() + BLOCK_DURATION_MS;
 
@@ -246,17 +259,9 @@ public class Player {
     }
 
     public void changeMoney(int change) {
-        if (money - change < 0) {
+        if (change < 0 && money - change < 0) {
             return;
         }
         money += change;
-    }
-
-    public void cook() {
-
-    }
-
-    public void clean() {
-
     }
 }

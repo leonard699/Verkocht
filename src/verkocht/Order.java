@@ -12,4 +12,7 @@ public class Order {
 		
 	}
 
+	public Meal getMeal() {
+		return this.meal;
+	}
 }

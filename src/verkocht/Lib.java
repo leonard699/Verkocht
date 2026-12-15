@@ -36,13 +36,12 @@ public class Lib {
 
     //A* Pathfinding
     public static Tile findPath(Tile startingTile, Tile goalTile) {
-        Tile[][] Map = Verkocht.Map;
+        Tile[][] Map = Verkocht.Map.clone();
         long start = System.nanoTime();
         ArrayList<Tile> openList = new ArrayList<>();
         ArrayList<Tile> closedList = new ArrayList<>();
         startingTile.f = Integer.MAX_VALUE;
         openList.add(startingTile);
-        ArrayList<Tile> path = new ArrayList<>();
 
         while (!openList.isEmpty()) {
             Tile q = openList.getFirst();
@@ -69,9 +68,6 @@ public class Lib {
 
                     // if the successor is the goal, return it
                     if (successor.x == goalTile.x && successor.y == goalTile.y) {
-                        path.add(successor);
-                        path.add(goalTile);
-                        System.out.println("path: " + Arrays.toString(path.toArray()));
                         System.out.println("Finished in " + ((System.nanoTime() - start) / 1000) + " ms");
                         return successor;
                     }
@@ -124,7 +120,6 @@ public class Lib {
         ArrayList<Tile> closedList = new ArrayList<>();
         startingTile.f = Integer.MAX_VALUE;
         openList.add(startingTile);
-        ArrayList<Tile> path = new ArrayList<>();
 
         while (!openList.isEmpty()) {
             Tile q = openList.getFirst();
@@ -139,25 +134,25 @@ public class Lib {
             openList.remove(q); // pop q off the open list
 
             //generate q's 8 successors
-
             for (int x = q.x - 1; x <= q.x + 1; x++) {
                 for (int y = q.y - 1; y <= q.y + 1; y++) {
                     if (x == q.x && y == q.y) { continue; } // if the coordinates are the same as q, skip
                     if (x >= Map[0].length || x < 0 || y < 0 || y >= Map[1].length) { continue; } //check if the coordinates are out of bounds
                     Tile successor = Map[x][y]; // get the successor
                     if (!closedList.contains(successor)) {
-                        successor.parent = q;
-                    }//set their parents to q
+                        successor.parent = q; //set their parents to q
+                    }
 
                     // if the successor is the goal, return it
                     if (successor.x == goalTile.x && successor.y == goalTile.y) {
-                        path.add(successor);
-                        path.add(goalTile);
-                        System.out.println("path: " + Arrays.toString(path.toArray()));
                         System.out.println("Finished in " + ((System.nanoTime() - start) / 1000) + " ms");
                         return successor;
                     }
-                    successor.g = ((Math.abs(q.x - successor.x) + Math.abs(q.y - successor.y)) > 2) ? q.g + (Math.abs(q.x - successor.x) + Math.abs(q.y - successor.y)) / 2 : q.g + Math.abs(q.x - successor.x) + Math.abs(q.y - successor.y);
+
+                    successor.g = ((Math.abs(q.x - successor.x) + Math.abs(q.y - successor.y)) > 2)
+                    ? q.g + (Math.abs(q.x - successor.x) + Math.abs(q.y - successor.y)) / 2 
+                    : q.g + Math.abs(q.x - successor.x) + Math.abs(q.y - successor.y);
+                    
                     successor.h = Math.abs(successor.x - goalTile.x) + Math.abs(successor.y - goalTile.y);
                     successor.f = successor.g + successor.h;
 

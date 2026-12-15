@@ -123,7 +123,10 @@ public class Table extends Structure {
         setStatus(Status.GRUEN);
         Timer timer = new Timer(SERVE_GREEN_DURATION_MS, e -> {
             setStatus(Status.ROT);
-            setDetail(Detail.ABRAEUMEN);
+            setDetail(Detail.BESTELLUNG);
+            Verkocht.player1.changeMoney(dish.getPrice());
+            orderCreated = false;
+            System.out.println("oh");
         });
         timer.setRepeats(false);
         timer.start();
