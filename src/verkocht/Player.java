@@ -98,10 +98,24 @@ public class Player {
             blocked = true;
             blockedUntil = System.currentTimeMillis() + BLOCK_DURATION_MS;
 
-            // Verfuegbarkeit eines Gerichts erhoehen und Hinweis anzeigen
-            increaseMealAvailability();
+            // Verfuegbarkeit eines Gerichts erhoehen und Hinweis anzeigen 
+            increaseMealAvailability(1);
 
             System.out.println("MOVED: blockiert durch Topf (5 Sekunden)");
+            return;
+        }
+        if (newX < Verkocht.OVEN_X + Verkocht.OVEN_SIZE
+                && newX + width > Verkocht.OVEN_X
+                && newY < Verkocht.OVEN_Y + Verkocht.OVEN_SIZE
+                && newY + height > Verkocht.OVEN_Y
+                && !Verkocht.orders.isEmpty()) {
+            blocked = true;
+            blockedUntil = System.currentTimeMillis() + BLOCK_DURATION_MS;
+
+            // Verfuegbarkeit eines Gerichts erhoehen und Hinweis anzeigen 
+            increaseMealAvailability(0);
+
+            System.out.println("MOVED: blockiert durch Ofen (5 Sekunden)");
             return;
         }
 
@@ -132,19 +146,19 @@ public class Player {
 
     // Beruehrt der Spieler den Tisch?
     private boolean touches(Table table) {
-        return x < table.getXCord() + Verkocht.TABLE_WIDTH
+        return x < table.getXCord() + Verkocht.TABLE_WIDTH 
             && x + width > table.getXCord()
-            && y < table.getYCord() + Verkocht.TABLE_HEIGHT
+            && y < table.getYCord() + Verkocht.TABLE_HEIGHT 
             && y + height > table.getYCord();
     }
 
     // Erhoeht die Availability des ersten Gerichts und zeigt "+1" am Spieler an
-    private void increaseMealAvailability() {
+    private void increaseMealAvailability(int dish) {
         if (Verkocht.meals.isEmpty()) {
             return;
         }
 
-        Meal meal = Verkocht.meals.get(0);
+        Meal meal = Verkocht.meals.get(dish);
         meal.setAvailability(meal.getAvailability() + 1);
         pickupText = meal.getName() + " +1 jetzt sind gleich "+ meal.getAvailability() + " fertig! Bitte warten...";
         pickupTextUntil = System.currentTimeMillis() + PICKUP_TEXT_DURATION_MS;
